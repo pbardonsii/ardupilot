@@ -12,7 +12,7 @@ bool ModeLoiter::_enter()
     if (plane.stick_mixing_enabled() && (plane.flight_option_enabled(FlightOptions::ENABLE_LOITER_ALT_CONTROL))) {
         plane.set_target_altitude_current();
     }
-
+    gcs().send_text(MAV_SEVERITY_INFO,"ENTER LOITER XGLIDE");
     plane.loiter_angle_reset();
 
     return true;

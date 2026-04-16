@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+
+def build(bld):
+    vehicle = bld.path.name
+
+    # Disable VTOL/QuadPlane at compile level — overrides quadplane.h's #define
+    # (VTOL files are kept for future quadcopter<->paraglider transition feature)
+    paraglider_defines = ['HAL_QUADPLANE_ENABLED=0']
+
+    bld.ap_stlib(
+        name=vehicle + '_libs',
+        ap_vehicle=vehicle,
+        defines=paraglider_defines,
+        ap_libraries=bld.ap_common_vehicle_libraries() + [
+            'APM_Control',
+            'AP_AdvancedFailsafe',
+            'AP_Avoidance',
+            'AP_Camera',
+            'AP_L1_Control',      # Navigation L1 — lateral_acceleration() used for brake control
+            'AP_Navigation',
+            'AP_TECS',            # Total Energy Control System — speed/altitude management
+            'AP_InertialNav',
+            'AC_WPNav',
+            'AC_AttitudeControl', # Kept for future quadcopter<->paraglider transition
+            'AP_Motors',          # Kept for future quadcopter<->paraglider transition
+            'AP_Landing',
+            'PID',
+            'AP_Soaring',         # Thermal soaring — highly relevant for paragliders
+            'AP_LTM_Telem',
+            'AP_Devo_Telem',
+            'AC_AutoTune',
+            'AP_Follow',
+            'AC_PrecLand',
+            'AP_IRLock',          # Required by AC_PrecLand
+        ],
+    )
+
+    bld.ap_program(
+        program_name='arduparaglider',
+        program_groups=['bin', 'arduparaglider'],
+        defines=paraglider_defines,
+        use=vehicle + '_libs',
+    )

@@ -264,7 +264,7 @@ def kill_tasks():
     if cmd_opts.coverage:
         import psutil
         for proc in psutil.process_iter(['pid', 'name', 'environ']):
-            if proc.name() not in ["arducopter", "ardurover", "arduplane", "ardusub", "antennatracker"]:
+            if proc.name() not in ["arducopter", "ardurover", "arduplane", "arduparaglider", "ardusub", "antennatracker"]:
                 # only kill vehicle that way
                 continue
             if os.environ['SIM_VEHICLE_SESSION'] not in proc.environ().get('SIM_VEHICLE_SESSION'):
@@ -284,6 +284,7 @@ def kill_tasks():
             'JSBSim',
             'lt-JSBSim',
             'ArduPlane.elf',
+            'ArduParaGlider.elf',
             'ArduCopter.elf',
             'ArduSub.elf',
             'Rover.elf',
@@ -295,6 +296,7 @@ def kill_tasks():
             'scrimmage',
             'ardurover',
             'arduplane',
+            'arduParaglider',
             'arducopter'
         }
         for vehicle in vinfo.options:
@@ -1046,6 +1048,7 @@ vehicle_map = {
     "APMrover2": "Rover",
     "Copter": "ArduCopter",
     "Plane": "ArduPlane",
+    "ParaGlider": "ArduParaGlider",
     "Sub": "ArduSub",
     "Blimp" : "Blimp",
     "Rover": "Rover",
